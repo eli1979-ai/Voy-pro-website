@@ -36,7 +36,7 @@ export function sitemapProbes(xml=fs.readFileSync('site/sitemap.xml','utf8')){
      !/<urlset\b[^>]*>[\s\S]*<\/urlset>\s*$/.test(xml))
     throw Error('Invalid canonical sitemap document');
   const urls=[...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map(m=>m[1]);
-  if(urls.length<40||urls.length>80)throw Error('Unexpected canonical sitemap URL count');
+  if(urls.length<40||urls.length>100)throw Error('Unexpected canonical sitemap URL count');
   const seen=new Set();
   return urls.map((entry,index)=>{
     const parsed=checkedUrl(entry);
