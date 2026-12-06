@@ -13,7 +13,7 @@ const OUTPUT=resolve('visual-qa-output/public-live');
 
 const xml=await readFile('site/sitemap.xml','utf8');
 const urls=[...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map(match=>match[1]);
-assert.ok(urls.length>=40&&urls.length<=80,'Unexpected sitemap URL count');
+assert.ok(urls.length>=40&&urls.length<=100,'Unexpected sitemap URL count');
 const sitemapPaths=urls.map(raw=>{
   const parsed=new URL(raw);
   assert.equal(parsed.origin,ORIGIN,'Unexpected external sitemap origin');

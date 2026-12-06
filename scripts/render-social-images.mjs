@@ -70,10 +70,34 @@ for(const rel of urls){
         JSON.stringify(structured).replace(/</g,'\\u003c')+'</script></head>');
     }
   }
+  // Extend the existing complete social metadata contract to approved global pages.
+  if(((rel.split('/').filter(Boolean).length===1)||
+      (rel.split('/').filter(Boolean).length===2&&['he','hu','es','pt'].includes(rel.split('/')[0])))&&
+      ['about','accessibility-safety','contact'].includes(rel.split('/').filter(Boolean).at(-1))){
+    const title=html.split('<title>')[1]?.split('</title>')[0]||'VOY PRO';
+    const description=html.split('name="description" content="')[1]?.split('"')[0]||'VOY PRO guided electric experiences';
+    const props=[['og:site_name','property','VOY PRO'],
+      ['twitter:card','name','summary_large_image'],
+      ['twitter:title','name',title],
+      ['twitter:description','name',description]];
+    const addition=props.filter(([key,kind])=>!hasMeta(html,key,kind))
+      .map(([key,kind,value])=>'<meta '+kind+'="'+key+'" content="'+value+'"/>').join('');
+    if(addition)html=html.replace('</head>',addition+'</head>');
+    if(!html.includes('type="application/ld+json"')){
+      const locale=['he','hu','es','pt'].includes(rel.split('/')[0])?rel.split('/')[0]:'en';
+      const structured={'@context':'https://schema.org','@type':'WebPage',
+        name:title,description,url:'https://voy-pro.com/'+rel,inLanguage:locale,
+        isPartOf:{'@type':'WebSite',name:'VOY PRO',url:'https://voy-pro.com/'}};
+      html=html.replace('</head>','<script type="application/ld+json">'+
+        JSON.stringify(structured)+'</script></head>');
+    }
+  }
   const needOg=!hasMeta(html,'og:image','property');
   const needTw=!hasMeta(html,'twitter:image','name');
   if(!needOg&&!needTw)continue;
-  const image=localImage(html)||spanishBudapestImage(rel);
+  const globalEditorial=/^(?:he\/|hu\/|es\/|pt\/)?(?:about|accessibility-safety|contact)\/$/.test(rel);
+  const image=localImage(html)||spanishBudapestImage(rel)||
+    (globalEditorial?'https://voy-pro.com/assets/brand/voy-pro-horizontal-dark.png':null);
   if(!image)throw new Error('No local VOY PRO image available for '+file);
   let insert='';
   if(needOg)insert+='<meta content="'+image+'" property="og:image"/>';

@@ -1370,6 +1370,58 @@ try{
   }
 
 
+  // Owner-approved global pages: deterministic, local-only visual and policy QA.
+  // Cover all five locales on mobile and desktop, rather than relying on the
+  // historical 50-page sample that predates these 15 additional URLs.
+  for(const lang of ['en','he','hu','es','pt']){
+    for(const slug of ['about','accessibility-safety','contact']){
+      const path='/'+(lang==='en'?'':lang+'/')+slug+'/';
+      for(const width of [390,1365]){
+        const page=await browser.newPage({viewport:{width,height:width===390?844:900},
+          deviceScaleFactor:1});
+        await page.route('**/*',route=>{
+          try{return new URL(route.request().url()).origin===base
+            ?route.continue():route.abort();}
+          catch{return route.abort();}
+        });
+        try{
+          const response=await page.goto(base+path,{waitUntil:'domcontentloaded',timeout:20000});
+          check(response?.status()===200,'global '+lang+' '+slug+' '+width+' HTTP 200');
+          const info=await page.evaluate(()=>({
+            lang:document.documentElement.lang,
+            dir:document.documentElement.dir,
+            h1:document.querySelectorAll('main h1').length,
+            width:document.documentElement.scrollWidth,
+            viewport:window.innerWidth,
+            nav:document.querySelector('.vp-info-nav')?.querySelectorAll('a').length,
+            languages:document.querySelectorAll('header .language-picker a').length,
+            main:!!document.querySelector('#main-content'),
+            safety:document.body.textContent.toLowerCase().includes('12'),
+            faq:document.querySelectorAll('#faq details').length,
+            buy:!!document.querySelector('#buy-ezraider a[href^="mailto:"]')
+          }));
+          check(info.lang===lang&&info.h1===1&&info.main,
+            'global '+lang+' '+slug+' semantic structure');
+          check(info.width<=info.viewport+2,
+            'global '+lang+' '+slug+' '+width+' no horizontal overflow');
+          check(info.languages===5&&info.nav===3,
+            'global '+lang+' '+slug+' locale and section navigation');
+          if(lang==='he')check(info.dir==='rtl','global Hebrew RTL');
+          if(slug==='accessibility-safety')
+            check(info.safety,'global '+lang+' 12-rider safety rule visible');
+          if(slug==='contact')
+            check(info.faq===10&&info.buy,'global '+lang+' FAQ and inquiry only');
+          if(lang==='en'&&width===390)
+            await page.screenshot({path:join(out,'global-'+slug+'-mobile.png'),
+              fullPage:true,animations:'disabled'});
+        }catch(error){
+          failures++;results.push('FAIL: global '+lang+' '+slug+' '+width+' '+
+            String(error).slice(0,350));
+        }finally{await page.close();}
+      }
+    }
+  }
+
   // The same built 404 must retain established destination language on
   // locale-prefixed missing paths; the local fixture is not Vercel edge proof.
   for(const cfg of [

@@ -1,0 +1,18 @@
+/* Global trust/editorial pages. Scoped and CSS-only: no booking/runtime changes. */
+.vp-info{background:#f6f8f7;color:#17313e;min-height:60vh}.vp-info .wrap{max-width:1150px;margin:auto;padding:0 22px}
+.vp-info-hero{background:#102d3d;color:#fff;padding:72px 0 62px}.vp-info-hero .vp-kicker{color:#b1dece;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.vp-info-hero h1{font-size:clamp(36px,5.5vw,64px);line-height:1.09;max-width:850px;margin:14px 0 20px}.vp-info-hero p{max-width:770px;font-size:clamp(17px,2vw,21px);line-height:1.65;color:#e6eef0}
+.vp-info-hero .vp-hero-photo{width:100%;max-width:940px;max-height:470px;object-fit:cover;border-radius:18px;margin-top:30px}
+.vp-info-section{padding:56px 0}.vp-info-section:nth-child(even){background:#fff}.vp-info-section h2{font-size:clamp(27px,3.2vw,39px);margin:0 0 20px;line-height:1.18}.vp-info-section p,.vp-info-section li{font-size:17px;line-height:1.75}.vp-info-section p{max-width:850px}
+.vp-info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:18px}
+.vp-info-card{border:1px solid #dce6e8;background:#fff;border-radius:16px;padding:24px}.vp-info-card h3{margin:0 0 10px;font-size:21px}.vp-info-card p{margin:0}.vp-info-section:nth-child(even) .vp-info-card{background:#f5f8f7}
+.vp-info-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.vp-info-actions a{display:inline-block;padding:13px 20px;border-radius:10px;background:#125c56;color:#fff;font-weight:800;text-decoration:none}.vp-info-actions a.secondary{background:#fff;color:#123c48;border:1px solid #acbfc2}
+.vp-info-faq details{padding:18px 0;border-bottom:1px solid #cfdddf}.vp-info-faq summary{cursor:pointer;font-size:18px;font-weight:800}.vp-info-faq details p{margin:12px 0 0}
+.vp-info .vp-note{background:#eaf2f0;border-inline-start:4px solid #15675d;padding:16px 20px;border-radius:8px;line-height:1.7}
+.vp-info-nav{display:flex;flex-wrap:wrap;gap:12px;padding:14px 0}.vp-info-nav a{color:#15665c;font-weight:700}.vp-info-small{font-size:14px;color:#496373}
+.vp-info[dir=rtl] .vp-info-hero,.vp-info[dir=rtl] .vp-info-section{text-align:right}
+@media(max-width:640px){.vp-info-hero{padding:45px 0}.vp-info-section{padding:38px 0}.vp-info .wrap{padding:0 17px}.vp-info-hero h1{font-size:36px}.vp-info-actions a{width:100%;text-align:center}.vp-info-grid{grid-template-columns:1fr}}
+
+/* Editorial nav never hides locale switches at narrow widths. */
+body[data-intent="editorial"] header .nav{flex-wrap:wrap;gap:10px}body[data-intent="editorial"] header .navlinks{display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-width:100%}body[data-intent="editorial"] header .language-picker{display:inline-flex;flex-wrap:wrap;gap:5px}body[data-intent="editorial"] a:focus-visible,body[data-intent="editorial"] summary:focus-visible{outline:3px solid #38b8a5;outline-offset:4px}
+@media(max-width:700px){body[data-intent="editorial"] header .nav{align-items:flex-start}body[data-intent="editorial"] header .navlinks{width:100%;font-size:14px}body[data-intent="editorial"] header .language-picker{margin-inline-start:0}body[data-intent="editorial"] header .brand{margin-bottom:6px}}

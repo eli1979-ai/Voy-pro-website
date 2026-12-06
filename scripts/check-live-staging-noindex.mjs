@@ -36,7 +36,7 @@ export function sitemapProbes(xml=fs.readFileSync('site/sitemap.xml','utf8')){
      !/<urlset\b[^>]*>[\s\S]*<\/urlset>\s*$/.test(xml))
     throw Error('Invalid canonical sitemap document');
   const urls=[...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map(m=>m[1]);
-  if(urls.length<40||urls.length>80)throw Error('Unexpected canonical sitemap URL count');
+  if(urls.length<40||urls.length>100)throw Error('Unexpected canonical sitemap URL count');
   const seen=new Set();
   return urls.map((entry,index)=>{
     const parsed=checkedUrl(entry);
@@ -156,7 +156,7 @@ async function test(){
     ['https://voy-pro.com/','Home'],['https://voy-pro.com/budapest/','Budapest'],
     ['https://www.voy-pro.com/','www alias'],['https://voy-pro.com/robots.txt','Robots']
   ];
-  assert.equal(CANONICAL_PAGES.length,68,'Updated public sitemap contains 68 pages');
+  assert.equal(CANONICAL_PAGES.length,83,'Updated public sitemap contains 83 pages (68 existing + 15 global locale pages)');
   assert.equal(LIVE_PROBES.filter(([url])=>url==='https://voy-pro.com/').length,1,
     'No duplicate homepage requests');
   assert.throws(()=>sitemapProbes('<?xml version="1.0"?><urlset><url><loc>https://evil.example/</loc></url></urlset>'),
