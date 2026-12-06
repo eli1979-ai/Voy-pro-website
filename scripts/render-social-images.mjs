@@ -71,7 +71,9 @@ for(const rel of urls){
     }
   }
   // Extend the existing complete social metadata contract to approved global pages.
-  if(/^(?:he\\/|hu\\/|es\\/|pt\\/)?(?:about|accessibility-safety|contact)\\/$/.test(rel)){
+  if(((rel.split('/').filter(Boolean).length===1)||
+      (rel.split('/').filter(Boolean).length===2&&['he','hu','es','pt'].includes(rel.split('/')[0])))&&
+      ['about','accessibility-safety','contact'].includes(rel.split('/').filter(Boolean).at(-1))){
     const title=html.match(/<title>([^<]*)<\\/title>/i)?.[1]||'VOY PRO';
     const description=html.match(/<meta[^>]*name="description"[^>]*content="([^"]*)"/i)?.[1]||'VOY PRO guided electric experiences';
     const props=[['og:site_name','property','VOY PRO'],
