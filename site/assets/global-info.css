@@ -91,3 +91,31 @@ body[data-intent="editorial"] .vp-info-faq details[open]{
   body[data-intent="editorial"] .vp-info-nav{gap:8px}
   body[data-intent="editorial"] .vp-info-nav a{font-size:13px;padding-inline:12px}
 }
+
+
+/* The source Budapest riders photo is portrait. Preserve full vehicles and
+   give it a deliberate editorial column, instead of an isolated narrow photo. */
+body[data-intent="editorial"] .vp-info-hero-about .vp-info-about-layout{
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.85fr);
+  align-items:center;gap:clamp(26px,4vw,70px);
+}
+body[data-intent="editorial"] .vp-info-about-copy{min-width:0}
+body[data-intent="editorial"] .vp-info-hero-about .vp-info-about-copy h1{
+  max-width:620px;
+}
+body[data-intent="editorial"] .vp-info-hero-about .vp-info-about-copy p{
+  max-width:610px;
+}
+body[data-intent="editorial"] .vp-info-about-media{min-width:0}
+body[data-intent="editorial"] .vp-info-hero-about .vp-info-about-media .vp-hero-photo{
+  display:block;width:100%;max-width:470px;height:auto;max-height:530px;
+  object-fit:contain;object-position:center;margin:0 auto;border-radius:18px;
+}
+@media(max-width:760px){
+  body[data-intent="editorial"] .vp-info-hero-about .vp-info-about-layout{
+    grid-template-columns:1fr;gap:26px;
+  }
+  body[data-intent="editorial"] .vp-info-hero-about .vp-info-about-media .vp-hero-photo{
+    width:min(100%,390px);max-height:470px;
+  }
+}
