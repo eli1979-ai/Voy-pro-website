@@ -21,7 +21,7 @@ for(const loc of locales){
   if(!html.includes('href="mailto:support@voy-pro.com"')&&slug!=='contact')errors.push(p+': support footer absent');
   if(slug==='accessibility-safety'){
    if(!html.includes('>12')&&!/12/.test(html))errors.push(p+': missing group maximum');
-   if(!/[Ss]ix|[Ss]eis|seis|hat|שישה|sechs|seis|seis|seis|seis|six|seis|sześć|seis|seis/.test(html)&&loc!=='pt')errors.push(p+': group escort threshold review');
+   if(!/[Ss]ix|[Ss]eis|[Hh]at|שישה/.test(html))errors.push(p+': group escort threshold review');
    if(!html.includes(url(loc,'contact')+'#contact'))errors.push(p+': no suitability CTA');
   }
   if(slug==='about'&&!html.includes('EZRaider'))errors.push(p+': product/story missing');
