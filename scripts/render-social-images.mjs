@@ -70,6 +70,18 @@ for(const rel of urls){
         JSON.stringify(structured).replace(/</g,'\\u003c')+'</script></head>');
     }
   }
+  // Extend the existing complete social metadata contract to approved global pages.
+  if(/^(?:he\\/|hu\\/|es\\/|pt\\/)?(?:about|accessibility-safety|contact)\\/$/.test(rel)){
+    const title=html.match(/<title>([^<]*)<\\/title>/i)?.[1]||'VOY PRO';
+    const description=html.match(/<meta[^>]*name="description"[^>]*content="([^"]*)"/i)?.[1]||'VOY PRO guided electric experiences';
+    const props=[['og:site_name','property','VOY PRO'],
+      ['twitter:card','name','summary_large_image'],
+      ['twitter:title','name',title],
+      ['twitter:description','name',description]];
+    const addition=props.filter(([key,kind])=>!hasMeta(html,key,kind))
+      .map(([key,kind,value])=>'<meta '+kind+'="'+key+'" content="'+value+'"/>').join('');
+    if(addition)html=html.replace('</head>',addition+'</head>');
+  }
   const needOg=!hasMeta(html,'og:image','property');
   const needTw=!hasMeta(html,'twitter:image','name');
   if(!needOg&&!needTw)continue;
