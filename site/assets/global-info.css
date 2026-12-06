@@ -12,3 +12,7 @@
 .vp-info-nav{display:flex;flex-wrap:wrap;gap:12px;padding:14px 0}.vp-info-nav a{color:#15665c;font-weight:700}.vp-info-small{font-size:14px;color:#496373}
 .vp-info[dir=rtl] .vp-info-hero,.vp-info[dir=rtl] .vp-info-section{text-align:right}
 @media(max-width:640px){.vp-info-hero{padding:45px 0}.vp-info-section{padding:38px 0}.vp-info .wrap{padding:0 17px}.vp-info-hero h1{font-size:36px}.vp-info-actions a{width:100%;text-align:center}.vp-info-grid{grid-template-columns:1fr}}
+
+/* Editorial nav never hides locale switches at narrow widths. */
+body[data-intent="editorial"] header .nav{flex-wrap:wrap;gap:10px}body[data-intent="editorial"] header .navlinks{display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-width:100%}body[data-intent="editorial"] header .language-picker{display:inline-flex;flex-wrap:wrap;gap:5px}body[data-intent="editorial"] a:focus-visible,body[data-intent="editorial"] summary:focus-visible{outline:3px solid #38b8a5;outline-offset:4px}
+@media(max-width:700px){body[data-intent="editorial"] header .nav{align-items:flex-start}body[data-intent="editorial"] header .navlinks{width:100%;font-size:14px}body[data-intent="editorial"] header .language-picker{margin-inline-start:0}body[data-intent="editorial"] header .brand{margin-bottom:6px}}
