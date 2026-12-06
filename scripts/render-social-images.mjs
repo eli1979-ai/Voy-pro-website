@@ -83,6 +83,14 @@ for(const rel of urls){
     const addition=props.filter(([key,kind])=>!hasMeta(html,key,kind))
       .map(([key,kind,value])=>'<meta '+kind+'="'+key+'" content="'+value+'"/>').join('');
     if(addition)html=html.replace('</head>',addition+'</head>');
+    if(!html.includes('type="application/ld+json"')){
+      const locale=['he','hu','es','pt'].includes(rel.split('/')[0])?rel.split('/')[0]:'en';
+      const structured={'@context':'https://schema.org','@type':'WebPage',
+        name:title,description,url:'https://voy-pro.com/'+rel,inLanguage:locale,
+        isPartOf:{'@type':'WebSite',name:'VOY PRO',url:'https://voy-pro.com/'}};
+      html=html.replace('</head>','<script type="application/ld+json">'+
+        JSON.stringify(structured)+'</script></head>');
+    }
   }
   const needOg=!hasMeta(html,'og:image','property');
   const needTw=!hasMeta(html,'twitter:image','name');
