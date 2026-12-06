@@ -73,7 +73,9 @@ for(const rel of urls){
   const needOg=!hasMeta(html,'og:image','property');
   const needTw=!hasMeta(html,'twitter:image','name');
   if(!needOg&&!needTw)continue;
-  const image=localImage(html)||spanishBudapestImage(rel);
+  const globalEditorial=/^(?:he\/|hu\/|es\/|pt\/)?(?:about|accessibility-safety|contact)\/$/.test(rel);
+  const image=localImage(html)||spanishBudapestImage(rel)||
+    (globalEditorial?'https://voy-pro.com/assets/brand/voy-pro-horizontal-dark.png':null);
   if(!image)throw new Error('No local VOY PRO image available for '+file);
   let insert='';
   if(needOg)insert+='<meta content="'+image+'" property="og:image"/>';
