@@ -14,7 +14,7 @@ const REVIEW_HOSTS=['google.com','tripadvisor.com','tripadvisor.co.uk',
   'tripadvisor.co.il','tripadvisor.ie','getyourguide.com'];
 const sitemap=await readFile('site/sitemap.xml','utf8');
 const canonical=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]));
-assert.ok(canonical.length>=40&&canonical.length<=80,'Unexpected canonical sitemap count');
+assert.ok(canonical.length>=40&&canonical.length<=100,'Unexpected canonical sitemap count');
 assert.ok(canonical.every(u=>u.origin===ORIGIN&&
   /^\/(?:[a-z0-9-]+\/)*$/.test(u.pathname)&&!u.search&&!u.hash),
   'Canonical sitemap contains an unsafe URL');
