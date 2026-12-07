@@ -104,6 +104,30 @@
   all.filter(el=>el.matches('[data-runtime-rider-policy]')).forEach(guard);
 })();
 
+/* Site-wide WhatsApp handoff: preserve the VOY PRO tab on desktop and mobile.
+   Initial anchors cover server HTML; capture handles later inserted form/rescue
+   and mobile navigation links without changing their message text or tracking. */
+(function configureWhatsAppLinks(){
+  const isWhatsApp=(href)=>{
+    if(!href)return false;
+    try{
+      const url=new URL(href,location.href);
+      return url.protocol==='https:'&&
+        ['wa.me','api.whatsapp.com','web.whatsapp.com'].includes(url.hostname);
+    }catch{return false;}
+  };
+  const mark=(link)=>{
+    if(!link||!isWhatsApp(link.getAttribute('href')))return;
+    link.target='_blank';
+    link.rel='noopener noreferrer';
+  };
+  document.querySelectorAll('a[href]').forEach(mark);
+  document.addEventListener('click',event=>{
+    const link=event.target?.closest?.('a[href]');
+    mark(link);
+  },true);
+})();
+
 (async function(){
   const cfg = window.VOY_CONFIG || window.VOY_RUNTIME_CONFIG || {};
   const apiRoot = (cfg.apiRoot || '').replace(/\/$/,'');
@@ -573,6 +597,15 @@
       guide_language:String(data.get('guide_language')||'').trim().toLowerCase()||null,
     };
   }
+  // Submit-only WhatsApp requests have no authored anchor. Create a normal
+  // secure link during the user gesture; never replace the current VOY PRO page.
+  function openWhatsAppNewTab(url){
+    const link=document.createElement('a');
+    link.href=url;
+    link.target='_blank';
+    link.rel='noopener noreferrer';
+    link.click();
+  }
   function whatsAppUrl(context='',overrides={}){
     const details={...currentRequestDetails(),...overrides};
     const whatsappPortugal=isPortugalPage||vehicleGuideSource==='marvao'||vehicleGuideSource==='marvao-pt';
@@ -749,7 +782,7 @@
       // to optional analytics consent. No customer name/notes enter telemetry.
       track('whatsapp_clicked',requestAnalytics);
       void createSession('whatsapp_clicked',requestAnalytics).catch(()=>{});
-      location.href='https://wa.me/351935695004?text='+encodeURIComponent(message);
+      openWhatsAppNewTab('https://wa.me/351935695004?text='+encodeURIComponent(message));
     });
   }
   bindPortugalRequestFlow();
@@ -1544,7 +1577,7 @@
       const href=whatsAppUrl('extended',details);
       track('special_request_builder_submitted',{context:'extended',page,...details});
       createSession('whatsapp_clicked',{page,context:'extended_builder',...details});
-      location.href=href;
+      openWhatsAppNewTab(href);
     });
   }
   ensureSpecialRequestBuilder();
@@ -1685,7 +1718,7 @@
         // Intentionally do not persist private text, company, or customer name
         // in analytics/session storage or submit it to an unverified backend.
         track('b2b_whatsapp_planner_opened',{context:kind,page,participants:size,guide_language:language,source:'b2b_planner'});
-        location.href=whatsAppLink;
+        openWhatsAppNewTab(whatsAppLink);
       });
     });
   }
