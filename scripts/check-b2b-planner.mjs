@@ -24,7 +24,7 @@ for(const loc of locs)for(const type of types){
 const js=fs.readFileSync('site/assets/site.js','utf8');
 check(js.includes('function bindB2BEnquiryPlanner()'),'Builder binding missing');
 check(js.includes("const whatsAppLink='https://wa.me/36300993099?text='+encodeURIComponent(lines.join(")&&
-  js.includes('location.href=whatsAppLink;'),'WhatsApp transfer missing');
+  js.includes('openWhatsAppNewTab(whatsAppLink);'),'WhatsApp transfer missing');
 check(js.includes('if(whatsAppLink.length>=1800)'),'Encoded WhatsApp URL length guard missing');
 check(js.includes("if(!form.reportValidity())return"),'Native validation missing');
 check(js.includes("if(!Number.isSafeInteger(size)||size<1||size>10000)return"),'Headcount guard missing');
@@ -82,7 +82,8 @@ if(plannerStart>=0&&plannerEnd>plannerStart){
     return formValues[key]??null;
    }},
    track:()=>{context.tracks++;},tracks:0,
-   location:{pathname:'/'+locale+'/budapest/'+kind+'/',href:''},page:'/budapest/',encodeURIComponent
+   location:{pathname:'/'+locale+'/budapest/'+kind+'/',href:''},page:'/budapest/',encodeURIComponent,
+   openWhatsAppNewTab:url=>{context.location.href=url;}
   };
   try{vm.runInNewContext(plannerScript,context,{timeout:1000});}
   catch(error){errors.push(locale+'/'+kind+': planner cannot execute: '+error.message);continue;}
