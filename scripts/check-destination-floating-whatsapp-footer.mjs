@@ -48,8 +48,8 @@ check(js.includes("const whatsappPortugal=isPortugalPage||vehicleGuideSource==='
   js.includes("return 'https://wa.me/'+(whatsappPortugal?'351935695004':'36300993099')"),
   'Destination WhatsApp routing regressed: Budapest +36 and Marvão +351 must follow explicit page/source context');
 const portugalSubmit=js.slice(js.indexOf('function bindPortugalRequestFlow()'),js.indexOf('  bindPortugalRequestFlow();'));
-check(portugalSubmit.includes("location.href='https://wa.me/351935695004?text='"),'Marvão request form must submit to local +351 number');
-check(!portugalSubmit.includes("location.href='https://wa.me/36300993099"),'Marvão request form incorrectly submits to Budapest');
+check(portugalSubmit.includes("openWhatsAppNewTab('https://wa.me/351935695004?text='"),'Marvão request form must submit to local +351 number');
+check(!portugalSubmit.includes("openWhatsAppNewTab('https://wa.me/36300993099"),'Marvão request form incorrectly submits to Budapest');
 
 check(css.includes('bottom:var(--booking-whatsapp-bottom,calc(104px + env(safe-area-inset-bottom,0px)))'),'Floating WhatsApp CSS anchor absent');
 check(css.includes('bottom:calc(18px + env(safe-area-inset-bottom,0px))'),'New tours float not near bottom');

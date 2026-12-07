@@ -63,7 +63,7 @@ for(const token of [
   if(!portugal.includes(token))failures.push('Portugal attribution must stay internal via session/event: '+token);
 }
 
-if(!portugal.includes("location.href='https://wa.me/351935695004?text='"))failures.push('Portugal customer enquiry cannot navigate to Marvão WhatsApp');
+if(!portugal.includes("openWhatsAppNewTab('https://wa.me/351935695004?text='"))failures.push('Portugal customer enquiry must open Marvão WhatsApp separately');
 if(portugal.includes("await createSession('whatsapp_clicked'"))failures.push('Portugal WhatsApp redirect is blocked by an analytics network await');
 if(failures.length){
   console.error('WhatsApp customer-copy privacy guard failed.');
