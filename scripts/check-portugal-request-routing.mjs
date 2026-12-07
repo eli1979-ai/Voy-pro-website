@@ -114,6 +114,7 @@ for(const locale of ['en','pt','he']){
   };
   const sandbox={
     isPortugalPage:true,locale,location,page:pathname,
+    openWhatsAppNewTab:url=>{location.href=url;},
     document:{
       querySelector(selector){return selector==='[data-portugal-request-form]'?form:null},
       querySelectorAll(selector){return selector==='[data-portugal-tour]'?Object.values(routeLinks):[]}
@@ -124,7 +125,7 @@ for(const locale of ['en','pt','he']){
     guideLanguageLabel:x=>x,
     Event:class{constructor(type,options={}){this.type=type;this.bubbles=Boolean(options.bubbles)}},
     // Simulate an analytics server that never answers. The manual guest
-    // WhatsApp request must still navigate within the SAME submit turn.
+    // WhatsApp request must still open a separate tab within the SAME submit turn.
     createSession:(stage,metadata)=>{sessionCalls.push({stage,metadata});return new Promise(()=>{});},
     track:(event,payload)=>trackEvents.push({event,payload}),
   };
@@ -237,4 +238,4 @@ for(const locale of ['en','pt','he']){
   }
 }
 
-console.log('PASS: Marvão EN/PT/HE request navigates to +351 WhatsApp immediately, even with a permanently stalled analytics session.');
+console.log('PASS: Marvão EN/PT/HE request opens +351 WhatsApp promptly in a separate tab, even with a permanently stalled analytics session.');
