@@ -52,9 +52,11 @@ function validDestination(value){
     value.timezone==='Europe/Budapest'&&
     fields(value.rider_policy,['standard_min_age'])&&
     Number.isFinite(value.rider_policy.standard_min_age)&&
-    fields(value.meeting_point,['address'])&&
+    fields(value.meeting_point,['address','maps_url'])&&
     typeof value.meeting_point.address==='string'&&
-    value.meeting_point.address.length>4;
+    value.meeting_point.address.length>4&&
+    typeof value.meeting_point.maps_url==='string'&&
+    new URL(value.meeting_point.maps_url).protocol==='https:';
 }
 function validCatalog(value){
   return Array.isArray(value)&&value.length>0&&value.length<=100&&
@@ -100,7 +102,7 @@ async function readOne(probe,request,config){
       method:'GET',redirect:'manual',credentials:'omit',cache:'no-store',
       headers:{
         accept:'application/json',
-        origin:'https://voy-pro.com',
+        origin:'https://voy-pro-staging-git-preview-fbm-v2-site-sta-59b656-eli1979-5448.vercel.app',
         'x-voy-client':'voy-pro-website',
         'x-voy-client-key':config.clientKey
       },
@@ -128,7 +130,7 @@ async function readOne(probe,request,config){
     try{value=JSON.parse(raw)}catch{throw Error('Invalid public JSON response')}
     if(!validators[probe.id](value))throw Error('Public response shape/semantics mismatched website consumer contract');
     const cors=response.headers.get('access-control-allow-origin');
-    if(cors!=='https://voy-pro.com'&&cors!=='*')
+    if(cors!=='https://voy-pro-staging-git-preview-fbm-v2-site-sta-59b656-eli1979-5448.vercel.app'&&cors!=='*')
       throw Error('Website Origin not allowed by Staging CORS');
     return {id:probe.id,ok:true,reason:'GET 200; public JSON contract; allowed website CORS'};
   }
@@ -148,7 +150,7 @@ async function readBrowserPreflight(probe,request){
     const response=await request(url.href,{
       method:'OPTIONS',redirect:'manual',credentials:'omit',cache:'no-store',
       headers:{
-        origin:'https://voy-pro.com',
+        origin:'https://voy-pro-staging-git-preview-fbm-v2-site-sta-59b656-eli1979-5448.vercel.app',
         'access-control-request-method':'GET',
         'access-control-request-headers':'content-type,x-voy-client-key,x-voy-client'
       },
@@ -171,7 +173,7 @@ async function readBrowserPreflight(probe,request){
     const vary=String(response.headers.get('vary')||'')
       .toLowerCase().split(',').map(x=>x.trim());
     await response.body?.cancel();
-    if(origin!=='https://voy-pro.com')throw Error('Browser Origin missing from CORS preflight');
+    if(origin!=='https://voy-pro-staging-git-preview-fbm-v2-site-sta-59b656-eli1979-5448.vercel.app')throw Error('Browser Origin missing from CORS preflight');
     if(!methods.includes('GET'))throw Error('GET not permitted in CORS preflight');
     if(!['content-type','x-voy-client-key','x-voy-client'].every(x=>headers.includes(x)))
       throw Error('Required public browser request headers not permitted');
@@ -234,7 +236,7 @@ async function test(){
     budapest_config:{
       id:'budapest',currency:'EUR',timezone:'Europe/Budapest',
       rider_policy:{standard_min_age:16},
-      meeting_point:{address:'Test Budapest, Hungary'}
+      meeting_point:{address:'Test Budapest, Hungary',maps_url:'https://maps.app.goo.gl/example'}
     },
     budapest_catalog:[{
       id:'tour-1',slug:'buda',title:'Buda',durationMinutes:90,priceFrom:70,
@@ -247,11 +249,11 @@ async function test(){
   const configs={apiRoot:STAGING,clientKey:key};
   const apiHeaders={
     'content-type':'application/json; charset=utf-8',
-    'access-control-allow-origin':'https://voy-pro.com'
+    'access-control-allow-origin':'https://voy-pro-staging-git-preview-fbm-v2-site-sta-59b656-eli1979-5448.vercel.app'
   };
   const requests=[];
   const preflightHeaders={
-    'access-control-allow-origin':'https://voy-pro.com',
+    'access-control-allow-origin':'https://voy-pro-staging-git-preview-fbm-v2-site-sta-59b656-eli1979-5448.vercel.app',
     'access-control-allow-methods':'GET,OPTIONS',
     'access-control-allow-headers':'content-type,x-voy-client-key,x-voy-client',
     vary:'Origin'
@@ -263,7 +265,7 @@ async function test(){
     assert.ok(['GET','OPTIONS'].includes(init.method),'No mutating HTTP verbs');
     assert.equal(init.credentials,'omit');
     if(init.method==='OPTIONS'){
-      assert.equal(init.headers.origin,'https://voy-pro.com');
+      assert.equal(init.headers.origin,'https://voy-pro-staging-git-preview-fbm-v2-site-sta-59b656-eli1979-5448.vercel.app');
       assert.equal(init.headers['access-control-request-method'],'GET');
       assert.equal(init.headers['access-control-request-headers'],
         'content-type,x-voy-client-key,x-voy-client');
