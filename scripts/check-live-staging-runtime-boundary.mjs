@@ -5,8 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-// Public aliases follow the approved deployment until cutover.
-export const STAGING_API='https://ezraider-os-staging.vercel.app/api/v1';
+// Pin the approved public runtime after the FBM V2 cutover.
+export const STAGING_API='https://fbm-platform-staging.vercel.app/api/v1';
 export const TARGETS=[
   ['https://voy-pro.com/release.json','apex release','/release.json'],
   ['https://voy-pro.com/assets/runtime-config.js','apex runtime','/assets/runtime-config.js'],
