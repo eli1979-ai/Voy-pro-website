@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
+// Public aliases follow the approved deployment until cutover.
 export const STAGING_API='https://ezraider-os-staging.vercel.app/api/v1';
 export const TARGETS=[
   ['https://voy-pro.com/release.json','apex release','/release.json'],

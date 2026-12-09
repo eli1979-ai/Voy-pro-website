@@ -113,7 +113,7 @@ try {
     'regular build must explain the Production-specific failure');
   assert.ok(deniedBuild.stderr.includes('explicit owner approval'));
   writeBuildRelease({target:'staging',seo_indexable:false});
-  const stagingRuntime="window.VOY_RUNTIME_CONFIG={bookingEnabled:true,apiRoot:'https://ezraider-os-staging.vercel.app/api/v1',clientKey:'voy_bud_stg_fixture_public'};";
+  const stagingRuntime="window.VOY_RUNTIME_CONFIG={bookingEnabled:true,apiRoot:'https://fbm-platform-staging.vercel.app/api/v1',clientKey:'voy_bud_stg_fixture_public'};";
   const setBuildRuntime=code=>fs.writeFileSync(
     path.join(fixtureSite,'assets/runtime-config.js'),code);
   setBuildRuntime(stagingRuntime);
@@ -153,7 +153,7 @@ try {
   assert.notEqual(accidentalProductionAPI.status,0,
     'Staging must reject even a plausible Production API URL');
   assert.ok(accidentalProductionAPI.stderr.includes('approved Staging FBM API endpoint'));
-  setBuildRuntime("window.VOY_RUNTIME_CONFIG={bookingEnabled:true,apiRoot:'https://ezraider-os-staging.vercel.app/api/v1',clientKey:'voy_bud_public_production'};");
+  setBuildRuntime("window.VOY_RUNTIME_CONFIG={bookingEnabled:true,apiRoot:'https://fbm-platform-staging.vercel.app/api/v1',clientKey:'voy_bud_public_production'};");
   const accidentalProductionClientKey=runBuildGate();
   assert.notEqual(accidentalProductionClientKey.status,0,
     'Staging must reject an unscoped or Production-looking browser client key');

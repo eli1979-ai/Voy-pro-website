@@ -24,7 +24,7 @@ const runtimeClientKey=(runtime.match(/\bclientKey\s*:\s*['"]([^'"]+)['"]/i)||[]
 // This hostname is the explicitly approved FBM Staging API. Any proposed
 // replacement needs a reviewed code change, not an automatic redirect to
 // Production. This is source guardrail, not proof of API identity at runtime.
-const APPROVED_STAGING_API='https://ezraider-os-staging.vercel.app/api/v1';
+const APPROVED_STAGING_API='https://fbm-platform-staging.vercel.app/api/v1';
 
 if(pkg.name!==release.app)failures.push('release.app must match package name: '+release.app+' != '+pkg.name);
 if(pkg.version!==release.version)failures.push('release.version must match package version: '+release.version+' != '+pkg.version);
