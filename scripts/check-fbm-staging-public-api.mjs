@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-export const STAGING='https://ezraider-os-staging.vercel.app/api/v1';
+export const STAGING='https://fbm-platform-staging.vercel.app/api/v1';
 // A small explicit allowlist is mandatory: GET is not proof that an endpoint
 // is side-effect free. FBM's GET /experiences/:id/availability currently calls
 // ensure_public_departures and can prepare departures in Staging. It must NOT
@@ -336,7 +336,7 @@ async function test(){
   assert.equal((await audit(missing,configs)).failed,6);
   const redirect=async()=>new Response(null,{status:307,headers:{location:'https://attacker.invalid/api/v1/experiences'}});
   assert.equal((await audit(redirect,configs)).failed,6,'No redirect to an external host');
-  const malicious=async()=>new Response(null,{status:307,headers:{location:'https://ezraider-os-staging.vercel.app/api/v1/holds'}});
+  const malicious=async()=>new Response(null,{status:307,headers:{location:'https://fbm-platform-staging.vercel.app/api/v1/holds'}});
   assert.equal((await audit(malicious,configs)).failed,6,'No redirect to a mutating API path');
   const negativePreflight=async(uri,init)=>{
     if(init.method==='OPTIONS')return new Response(null,{status:204,headers:{
