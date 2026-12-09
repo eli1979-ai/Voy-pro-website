@@ -17,8 +17,8 @@ forbidText("durationMinutes:120,basePrice:70","runtime must not embed fallback d
 forbidText("privateSurchargePerRider:30","runtime must not embed fallback private-tour pricing");
 forbidText("maxIndependentRiders:12","runtime must not embed fallback rider capacity");
 
-requireText("const products=await readBootstrap('experiences','/experiences')","Budapest catalog must consume a successful public catalog bootstrap read");
-requireText("experiences:settleRead(api('/experiences'","Catalog bootstrap must retain the audited FBM public endpoint");
+requireText("const products=await readBootstrap('experiences','/experiences?destination=budapest')","Budapest catalog must consume a successful public catalog bootstrap read");
+requireText("experiences:settleRead(api('/experiences?destination=budapest'","Catalog bootstrap must retain the audited FBM public endpoint");
 requireText("destination:settleRead(api('/destinations/budapest'","Destination bootstrap must start alongside the catalog");
 requireText("capabilities:settleRead(api('/payments/capabilities'","Payment capability bootstrap must start alongside the catalog");
 requireText("Date.now()-bootstrapStartedAt<15000","Prefetched capabilities and catalog cannot remain cached indefinitely");
