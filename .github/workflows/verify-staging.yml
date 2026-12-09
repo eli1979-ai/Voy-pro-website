@@ -375,7 +375,7 @@ jobs:
           ORIGINS=('https://voy-pro-staging.vercel.app' 'https://voy-pro.com')
           for ORIGIN in "${ORIGINS[@]}"; do
             suffix="$(printf '%s' "$ORIGIN" | tr -cd 'a-zA-Z0-9')"
-            code="$(curl -sS -o "/tmp/preflight-$suffix.out" -D "/tmp/preflight-$suffix.headers" -w '%{http_code}' -X OPTIONS "$API_ROOT/experiences" \
+            code="$(curl -sS -o "/tmp/preflight-$suffix.out" -D "/tmp/preflight-$suffix.headers" -w '%{http_code}' -X OPTIONS "$API_ROOT/experiences?destination=budapest" \
               -H "Origin: $ORIGIN" \
               -H 'Access-Control-Request-Method: GET' \
               -H 'Access-Control-Request-Headers: x-voy-client-key')"
@@ -383,7 +383,7 @@ jobs:
             test "$code" = "204"
             grep -qi "^access-control-allow-origin: $ORIGIN" "/tmp/preflight-$suffix.headers"
 
-            code="$(curl -sS -o "/tmp/experiences-$suffix.json" -w '%{http_code}' "$API_ROOT/experiences" \
+            code="$(curl -sS -o "/tmp/experiences-$suffix.json" -w '%{http_code}' "$API_ROOT/experiences?destination=budapest" \
               -H "Origin: $ORIGIN" \
               -H "x-voy-client-key: $CLIENT_KEY")"
             echo "experiences $ORIGIN -> $code"
@@ -394,13 +394,13 @@ jobs:
               fi
             fi
             test "$code" = "200"
-            node -e "const x=require('/tmp/experiences-$suffix.json'); if(!Array.isArray(x)||!x.some(v=>v.id==='exp_bud_buda')) process.exit(1)"
+            EXPERIENCE_ID="$(node -e "const rows=require('/tmp/experiences-$suffix.json'); const tour=rows.find(v=>v.bookingEnabled && /buda/i.test(v.slug) && !/margaret/i.test(v.slug)); if(!tour?.id) throw Error('Bookable Buda tour missing'); process.stdout.write(encodeURIComponent(tour.id))")"
           done
 
           ORIGIN='https://voy-pro.com'
           DATE="$(TZ=Europe/Budapest date -d '+1 day' +%F)"
           code="$(curl -sS -o /tmp/availability.json -w '%{http_code}' \
-            "$API_ROOT/experiences/exp_bud_buda/availability?date=$DATE&riders_16_plus=1&child_passengers_3_15=0&baby_passengers_1_2=0&is_private=false&guide_language=en" \
+            "$API_ROOT/experiences/$EXPERIENCE_ID/availability?destination=budapest&date=$DATE&riders_16_plus=1&child_passengers_3_15=0&baby_passengers_1_2=0&is_private=false&guide_language=en" \
             -H "Origin: $ORIGIN" \
             -H "x-voy-client-key: $CLIENT_KEY")"
           echo "availability $ORIGIN $DATE -> $code"
