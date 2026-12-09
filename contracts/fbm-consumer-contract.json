@@ -221,7 +221,7 @@
       "consumer_refs": [
         {
           "file": "site/assets/site.js",
-          "marker": "api('/experiences'"
+          "marker": "api('/experiences?destination=budapest'"
         },
         {
           "file": "site/assets/affiliate-booking-widget.js",
