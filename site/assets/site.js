@@ -1257,7 +1257,7 @@
   const bootstrapReads=bookingEnabled&&isBudapestPage
     ?{
       destination:settleRead(api('/destinations/budapest',{method:'GET',timeoutMs:5000})),
-      experiences:settleRead(api('/experiences',{method:'GET',timeoutMs:5000})),
+      experiences:settleRead(api('/experiences?destination=budapest',{method:'GET',timeoutMs:5000})),
       capabilities:settleRead(api('/payments/capabilities',{method:'GET',timeoutMs:5000})),
     }
     :null;
@@ -2256,7 +2256,7 @@
     }
 
     try{
-      const products=await readBootstrap('experiences','/experiences');
+      const products=await readBootstrap('experiences','/experiences?destination=budapest');
       if(!Array.isArray(products)||!products.length)throw new Error('CATALOG_EMPTY');
 
       products.forEach(p=>{productCache.bySlug[p.slug]=p;productCache.byId[p.id]=p;});
@@ -3129,7 +3129,7 @@
       void createSession('availability_search',{experience_id:experience.id,selected_date:data.get('date'),party_size:party,group_composition:composition,is_private:isPrivate,guide_language:guideLanguage,page});
       if(searchGeneration!==availabilitySearchGeneration)return;
       trackBookingStarted({date:data.get('date'),party_size:party,experience_id:experience.id,is_private:isPrivate,guide_language:guideLanguage});track('availability_search',{date:data.get('date'),party_size:party,experience_id:experience.id,is_private:isPrivate,guide_language:guideLanguage});
-      const q=new URLSearchParams({date:String(data.get('date')),riders_16_plus:String(composition.riders_16_plus),child_passengers_3_15:String(composition.child_passengers_3_15),baby_passengers_1_2:String(composition.baby_passengers_1_2),is_private:String(isPrivate),guide_language:guideLanguage});
+      const q=new URLSearchParams({destination:'budapest',date:String(data.get('date')),riders_16_plus:String(composition.riders_16_plus),child_passengers_3_15:String(composition.child_passengers_3_15),baby_passengers_1_2:String(composition.baby_passengers_1_2),is_private:String(isPrivate),guide_language:guideLanguage});
       try{
         const out=await api('/experiences/'+encodeURIComponent(experience.id)+'/availability?'+q.toString(),{method:'GET'});
         if(searchGeneration!==availabilitySearchGeneration)return;
