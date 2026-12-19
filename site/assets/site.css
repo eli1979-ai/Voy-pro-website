@@ -701,6 +701,15 @@ footer .brand{
 .tour-picker#destinations .destination-card--prague{
   --destination-photo:url("https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Prague_Castle_from_Charles_Bridge%2C_August_2025.jpg/960px-Prague_Castle_from_Charles_Bridge%2C_August_2025.jpg");--destination-focus:center 48%;
 }
+.tour-picker#destinations .destination-card--vienna{
+  --destination-photo:url("https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Schonbrunn_Palace.jpg/960px-Schonbrunn_Palace.jpg");
+}
+.tour-picker#destinations .destination-card--lisbon{
+  --destination-photo:url("https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Torre_de_Bel%C3%A9m_2006-01-03_Lisbon_09.jpg/960px-Torre_de_Bel%C3%A9m_2006-01-03_Lisbon_09.jpg");
+}
+.tour-picker#destinations .destination-card--athens{
+  --destination-photo:url("https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Acropolis_Parthenon_Athens_Greece.jpg/960px-Acropolis_Parthenon_Athens_Greece.jpg");
+}
 /* Upcoming destinations are informational, not navigation targets. */
 .tour-picker#destinations .destination-card--coming-soon{
   cursor:default;
