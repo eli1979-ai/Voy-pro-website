@@ -440,9 +440,20 @@ async function visit(name,path,viewport,{fullPage=false,guide=false,tourGuide=fa
       }
       // Exercise the real static homepage card script in Chromium, not only a
       // Node DOM stub. Clicking card copy must navigate to the destination.
-      const comingSoonCursor=await page.locator('#destinations .destination-card--coming-soon')
-        .evaluate(node=>getComputedStyle(node).cursor);
-      check(comingSoonCursor==='default',name+' Prague coming-soon card has no clickable pointer');
+      const upcoming=page.locator('#destinations .destination-card--coming-soon');
+      const cities=['prague','vienna','lisbon','athens'];
+      const strips=await upcoming.evaluateAll(nodes=>nodes.map(node=>({
+        classes:[...node.classList],
+        cursor:getComputedStyle(node).cursor,
+        width:node.getBoundingClientRect().width,
+        direction:getComputedStyle(node).flexDirection
+      })));
+      check(strips.length===cities.length && cities.every((city,index)=>
+        strips[index].classes.includes('destination-card--'+city) &&
+        strips[index].cursor==='default' &&
+        Math.abs(strips[index].width-strips[0].width)<1 &&
+        strips[index].direction===strips[0].direction
+      ),name+' all four upcoming cities match the non-clickable Prague strip');
       for(const [slug,selector] of [
         ['budapest','.destination-card--budapest > p'],
         ['portugal','.destination-card--marvao > p']
