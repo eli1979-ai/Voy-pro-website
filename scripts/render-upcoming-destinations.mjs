@@ -37,7 +37,8 @@ function render(html) {
     if (!row) throw Error('Missing destination card translation');
     return [card, ...destinations.map((_, i) => localize(card, row, i))].join('\n');
   }).replace(/(<p class="destination-photo-credits">[\s\S]*?)(<\/p>)/g, (_, credits, end) => {
-    const row = labels.find(([, city]) => credits.includes(city) || (city === 'Prága' && credits.includes('prágai')));
+    const lang = html.match(/<html\b[^>]*\blang=["']([^"'-]+)/i)?.[1]?.toLowerCase();
+    const row = labels[['en','he','hu','es','pt'].indexOf(lang)];
     if (!row) throw Error('Missing photo credit translation');
     const links = destinations.map(([, author, file], i) =>
       '<a href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(file) + '" target="_blank" rel="noopener noreferrer">' + row[i + 2][1] + ' — ' + author + ' (CC0)</a>');
