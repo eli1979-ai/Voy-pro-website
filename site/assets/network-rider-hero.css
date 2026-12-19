@@ -110,14 +110,14 @@ body[data-intent="network"] .network-ez-after-destinations .network-ez-feature-c
   display:none;
 }
 body[data-intent="network"] .network-value-single{grid-template-columns:1fr}
-body[data-intent="network"] .tour-picker#destinations .destination-card--prague{
+body[data-intent="network"] .tour-picker#destinations .destination-card--coming-soon{
   grid-column:1/-1;min-height:70px;display:flex;flex-direction:row;
   align-items:center;gap:16px;padding:12px 20px;
 }
-body[data-intent="network"] .tour-picker#destinations .destination-card--prague :is(.tour-choice-top,h3,p){margin:0;flex:none}
-body[data-intent="network"] .tour-picker#destinations .destination-card--prague p{flex:1 1 0}
+body[data-intent="network"] .tour-picker#destinations .destination-card--coming-soon :is(.tour-choice-top,h3,p){margin:0;flex:none}
+body[data-intent="network"] .tour-picker#destinations .destination-card--coming-soon p{flex:1 1 0}
 @media(max-width:800px){
  body[data-intent="network"] .network-ez-after-destinations .network-ez-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- body[data-intent="network"] .tour-picker#destinations .destination-card--prague{flex-direction:column;align-items:flex-start;gap:8px}
- body[data-intent="network"] .tour-picker#destinations .destination-card--prague p{flex:none}
+ body[data-intent="network"] .tour-picker#destinations .destination-card--coming-soon{flex-direction:column;align-items:flex-start;gap:8px}
+ body[data-intent="network"] .tour-picker#destinations .destination-card--coming-soon p{flex:none}
 }
